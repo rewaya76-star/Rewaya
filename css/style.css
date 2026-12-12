@@ -1,0 +1,91 @@
+:root{--bg:#0a0a0a;--card:#151515;--tx:#f5f5f5;--mut:#aaa;--y:#ffc61a;--red:#d62828;--green:#1b7a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#0a0a0a}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 5% 10px;background:rgba(10,10,10,.92);border-bottom:1px solid rgba(255,255,255,.06)}
+nav img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+nav a{color:var(--tx);text-decoration:none;margin-inline-start:22px;font-weight:700;font-size:15px}
+nav a:hover{color:var(--y)}
+nav a.xmas-nav{color:#ff6b6b}
+nav a.xmas-nav:hover{color:var(--y)}
+@media(max-width:600px){nav a.h{display:none}}
+.hero{height:100vh;height:100svh;min-height:620px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:relative;z-index:2;pointer-events:none;padding:0 20px;margin-top:-30px;animation:up .8s both}
+.hero h1{font-size:clamp(64px,13vw,130px);font-weight:900;color:#fff;line-height:1.1;text-shadow:0 4px 0 #000,0 0 36px rgba(255,198,26,.65)}
+.hero .in::before{content:'';position:absolute;inset:-30px -60px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent)}
+.hero p{color:var(--y);font-weight:700;text-shadow:0 2px 6px #000;font-size:clamp(17px,3vw,26px);margin:14px 0 24px}
+.hero-xmas-pill{display:inline-block;background:linear-gradient(135deg,#b81d24,#e63946);color:#fff;font-size:14px;font-weight:700;padding:6px 18px;border-radius:30px;border:1px solid rgba(255,198,26,.55);box-shadow:0 6px 24px rgba(214,40,40,.45);margin-bottom:12px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{pointer-events:auto;display:inline-block;background:var(--y);color:#000;font-weight:900;padding:13px 30px;border-radius:40px;text-decoration:none;box-shadow:0 8px 30px rgba(255,198,26,.35);transition:transform .25s}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.btn-xmas{background:linear-gradient(135deg,#d62828,#b51717);color:#fff;border:1px solid rgba(255,198,26,.5);box-shadow:0 8px 28px rgba(214,40,40,.4)}
+.scroll{position:absolute;bottom:22px;z-index:2;width:24px;height:40px;border:2px solid var(--y);border-radius:14px}
+.scroll::after{content:"";position:absolute;top:6px;left:9px;width:4px;height:8px;background:var(--y);border-radius:2px;animation:dot 1.5s infinite}
+@keyframes dot{to{transform:translateY(14px);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(32px)}}
+
+/* Lightweight CSS-only snow when Christmas theme is ON */
+.snow{display:none}
+body.xmas-on .snow{display:block;position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden;opacity:.45}
+body.xmas-on .snow::before,body.xmas-on .snow::after{content:"";position:absolute;inset:-100vh 0 0 0;background-repeat:repeat;will-change:transform}
+body.xmas-on .snow::before{background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2.5px 2.5px at 90px 140px,#ffe8a3,transparent),radial-gradient(2px 2px at 170px 80px,#fff,transparent),radial-gradient(3px 3px at 250px 200px,#fff,transparent);background-size:280px 280px;animation:snowfall 14s linear infinite}
+body.xmas-on .snow::after{background-image:radial-gradient(1.5px 1.5px at 50px 70px,#fff,transparent),radial-gradient(2px 2px at 140px 180px,#fff,transparent),radial-gradient(2px 2px at 220px 40px,#ffe8a3,transparent);background-size:240px 240px;animation:snowfall 22s linear infinite;opacity:.7}
+@keyframes snowfall{from{transform:translateY(0)}to{transform:translateY(50%)}}
+
+/* Christmas Offer Section */
+.xmas-sec{padding:60px 5% 20px;max-width:1200px;margin:auto}
+.xmas-box{position:relative;text-align:center;padding:44px 24px;border-radius:28px;background:radial-gradient(circle at 50% 0,rgba(214,40,40,.28),rgba(20,14,14,.96) 65%),linear-gradient(135deg,#1a0c0c,#0f1712);border:1.5px solid rgba(255,198,26,.4);box-shadow:0 20px 60px rgba(214,40,40,.15)}
+.xmas-deco{font-size:28px;letter-spacing:8px;margin-bottom:12px}
+.xmas-badge{display:inline-block;background:rgba(214,40,40,.25);color:#ffd166;border:1px solid rgba(255,198,26,.45);padding:5px 16px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:14px}
+.xmas-box h2{font-size:clamp(26px,4.5vw,42px);color:#fff;margin-bottom:12px}
+.xmas-sub{max-width:680px;margin:0 auto 20px;color:#e0d6d6;font-size:16px;line-height:1.7}
+.xmas-deal{display:inline-block;background:rgba(255,198,26,.12);color:var(--y);border:1px dashed var(--y);padding:10px 22px;border-radius:14px;font-weight:900;font-size:17px;margin-bottom:24px}
+
+section{padding:80px 5%;max-width:1200px;margin:auto;content-visibility:auto;contain-intrinsic-size:1px 600px}
+h2{font-size:clamp(28px,5vw,44px);text-align:center;margin-bottom:8px}
+h2 span{color:var(--y)}
+.sub{text-align:center;color:var(--mut);margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;perspective:1200px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.card{background:var(--card);border:1px solid #2a2a2a;border-radius:22px;padding:14px;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 20px 50px rgba(255,198,26,.18);border-color:var(--y)}
+.card.featured{border-color:rgba(214,40,40,.65);background:linear-gradient(180deg,#1d1212,#151515)}
+.card.featured:hover{box-shadow:0 20px 50px rgba(214,40,40,.28);border-color:#ff6b6b}
+.pic{height:260px;border-radius:14px;overflow:hidden;position:relative;transform:translateZ(30px);background:#000}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.06)}
+.flip{perspective:900px}
+.flip .f{position:absolute;inset:0;backface-visibility:hidden;transition:transform .7s}
+.flip .b{transform:rotateY(180deg)}
+.card:hover .flip .f{transform:rotateY(180deg)}
+.card:hover .flip .b{transform:rotateY(360deg)}
+.card h3{margin:16px 6px 4px;transform:translateZ(20px)}
+.card p{color:var(--mut);font-size:14px;margin:0 6px 12px;transform:translateZ(15px);flex:1}
+.price-row{display:flex;align-items:center;gap:10px;margin:0 6px 12px;transform:translateZ(18px)}
+.price{color:var(--y);font-weight:900;font-size:17px}
+.old-price{color:#888;text-decoration:line-through;font-size:14px}
+.ord{display:block;text-align:center;margin:0 6px 4px;padding:10px;border-radius:12px;background:#1f1f1f;color:var(--y);font-weight:700;text-decoration:none;transform:translateZ(20px);transition:background .25s,color .25s}
+.ord:hover{background:var(--y);color:#000}
+.tag{position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:var(--y);color:#000;font-size:12px;font-weight:900;padding:3px 10px;border-radius:20px}
+.tag-xmas{background:linear-gradient(135deg,#d62828,#b51717);color:#fff;border:1px solid rgba(255,198,26,.6)}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+.sv div{background:var(--card);border:1px solid #2a2a2a;border-radius:18px;padding:26px 10px;text-align:center;font-weight:700;transition:transform .3s,border-color .3s}
+.sv div:hover{transform:translateY(-8px) rotate(-2deg);border-color:var(--y)}
+.sv b{display:block;font-size:38px;margin-bottom:8px}
+.ct{text-align:center;background:radial-gradient(circle at 50% 0,#2a2100,#0a0a0a 70%);border-radius:30px;border:1px solid #2a2a2a}
+.ct .num{font-size:clamp(28px,6vw,48px);font-weight:900;color:var(--y);direction:ltr;margin:14px 0 24px}
+footer{text-align:center;color:var(--mut);padding:30px 10px 100px;font-size:14px}
+.wa{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));inset-inline-start:22px;z-index:30;width:64px;height:64px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 25px rgba(37,211,102,.45);transition:transform .25s}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.55);z-index:-1;animation:pulse 2.2s ease-out infinite}
+.wa:hover{transform:scale(1.1) rotate(-8deg)}
+.wa svg{width:36px;height:36px;fill:#fff}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .in,.scroll::after,.wa::before,body.xmas-on .snow::before,body.xmas-on .snow::after{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}

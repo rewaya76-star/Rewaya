@@ -1,0 +1,82 @@
+{
+  "whatsapp": "201133509264",
+  "displayPhone": "01133509264",
+  "promo": {
+    "enabled": true,
+    "christmasTheme": true,
+    "badge": "🎅 عرض الكريسماس ورأس السنة 🎄",
+    "title": "هدايا الكريسماس وبابا نويل بشكل مختلف!",
+    "subtitle": "اطبع صورتك أو اسم أحبائك بتصميمات بابا نويل وشجرة الكريسماس على المج السحري، المخدات، والإطارات بخصم خاص لفترة محدودة 🎁",
+    "discountText": "خصم حتى 25% + تغليف هدايا كريسماس مجاناً 🎁",
+    "ctaText": "اطلب عرض الكريسماس على واتساب 🎅",
+    "whatsappMessage": "مرحباً رواية، عايز أستفسر عن عرض الكريسماس وبابا نويل 🎅🎄"
+  },
+  "products": [
+    {
+      "id": "christmas-pack",
+      "title": "بوكس هدية الكريسماس وبابا نويل 🎅",
+      "description": "مج مطبوع بتصميم بابا نويل + مخدة كريسماس باسمك أو صورتك مع تغليف هدية شيك!",
+      "tag": "عرض الكريسماس 🎄",
+      "price": "خصم خاص",
+      "oldPrice": "",
+      "image": "img/mug-2.jpg",
+      "imageBack": "",
+      "featured": true
+    },
+    {
+      "id": "magic-mug",
+      "title": "المج السحري",
+      "description": "أسود في الأول، وأول ما تحط فيه مشروب ساخن تظهر تصميمك!",
+      "tag": "سحري ✨",
+      "price": "",
+      "oldPrice": "",
+      "image": "img/mug-1.jpg",
+      "imageBack": "img/mug-2.jpg",
+      "featured": false
+    },
+    {
+      "id": "frame-30x40",
+      "title": "إطار صورة 30×40",
+      "description": "إطار خشبي أنيق بطباعة عالية الجودة.",
+      "tag": "30×40",
+      "price": "",
+      "oldPrice": "",
+      "image": "img/frame-30x40.jpg",
+      "imageBack": "",
+      "featured": false
+    },
+    {
+      "id": "frame-40x50",
+      "title": "إطار صورة 40×50",
+      "description": "مقاس كبير يليق بأحلى ذكرياتك.",
+      "tag": "40×50",
+      "price": "",
+      "oldPrice": "",
+      "image": "img/frame-40x50.jpg",
+      "imageBack": "",
+      "featured": false
+    },
+    {
+      "id": "pillow",
+      "title": "مخدات مطبوعة",
+      "description": "اطبع صورتك أو اسمك على مخدة ناعمة.",
+      "tag": "",
+      "price": "",
+      "oldPrice": "",
+      "image": "img/pillow.jpg",
+      "imageBack": "",
+      "featured": false
+    },
+    {
+      "id": "necklace",
+      "title": "سلاسل مطبوعة",
+      "description": "هدية مميزة وشيك بتصميمك الخاص.",
+      "tag": "",
+      "price": "",
+      "oldPrice": "",
+      "image": "img/necklace.jpg",
+      "imageBack": "",
+      "featured": false
+    }
+  ]
+}

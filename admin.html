@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة تحكم رواية | إدارة المنتجات والعروض</title>
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a0a0a;--card:#151515;--card2:#1c1c1c;--bd:#2a2a2a;--tx:#f5f5f5;--mut:#aaa;--y:#ffc61a;--red:#d62828;--ok:#22c55e}
+    *{box-sizing:border-box;margin:0}
+    body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;min-height:100vh;padding-bottom:60px}
+    a{color:var(--y);text-decoration:none}
+    .wrap{max-width:980px;margin:auto;padding:20px 16px}
+    .hidden{display:none!important}
+
+    .login-box{max-width:420px;margin:80px auto;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:30px 24px}
+    .login-head{text-align:center;margin-bottom:22px}
+    .login-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--y);margin-bottom:10px}
+    .login-head h1{font-size:24px;color:var(--y)}
+    .login-head p{color:var(--mut);font-size:14px;margin-top:4px}
+
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+    .brand img{width:38px;height:38px;border-radius:50%}
+    .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+    label{display:block;font-size:13px;font-weight:700;color:#ddd;margin-bottom:6px}
+    input[type="text"],input[type="password"],textarea{width:100%;background:#0f0f0f;color:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;outline:none}
+    input:focus,textarea:focus{border-color:var(--y)}
+    textarea{resize:vertical;min-height:74px}
+    .field{margin-bottom:14px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){.row{grid-template-columns:1fr}}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--y);color:#000;border:none;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;transition:transform .15s,opacity .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn-dark{background:#222;color:#fff;border:1px solid var(--bd)}
+    .btn-red{background:var(--red);color:#fff}
+    .btn-ok{background:var(--ok);color:#052e16}
+    .btn-sm{padding:6px 11px;font-size:12px;border-radius:9px}
+    .full{width:100%}
+
+    .panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;margin-bottom:20px}
+    .panel h2{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--y)}
+    .panel.xmas-panel{border-color:rgba(214,40,40,.55);background:linear-gradient(180deg,#1a1010,#151515)}
+
+    .check{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px;margin-bottom:12px;user-select:none}
+    .check input{width:18px;height:18px;accent-color:var(--y)}
+
+    .msg{padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700;margin-bottom:16px;line-height:1.7}
+    .msg.ok{background:rgba(34,197,94,.14);border:1px solid var(--ok);color:#86efac}
+    .msg.err{background:rgba(214,40,40,.16);border:1px solid var(--red);color:#fca5a5}
+    .msg.info{background:rgba(255,198,26,.12);border:1px solid var(--y);color:#fde68a}
+
+    .plist{display:grid;gap:12px}
+    .pitem{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:12px;flex-wrap:wrap}
+    .pitem.feat{border-color:rgba(214,40,40,.6)}
+    .pitem img{width:68px;height:68px;border-radius:12px;object-fit:cover;background:#000;flex-shrink:0}
+    .pinfo{flex:1;min-width:180px}
+    .pinfo h3{font-size:16px;margin-bottom:3px}
+    .pinfo p{font-size:13px;color:var(--mut)}
+    .pmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:#262626;color:var(--y)}
+    .pbtns{display:flex;gap:6px;flex-wrap:wrap}
+
+    .preview-img{width:84px;height:84px;border-radius:12px;object-fit:cover;border:1px solid var(--bd);margin-top:8px;background:#000}
+    .file-input{width:100%;padding:8px;background:#0f0f0f;border:1px dashed #3a3a3a;border-radius:12px;color:#ccc;font-size:13px}
+    .steps-bar{background:#111;border:1px solid #262626;border-radius:14px;padding:12px 14px;font-size:13px;color:#ccc;margin-bottom:18px;line-height:1.8}
+    .steps-bar strong{color:var(--y)}
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="login-view" class="wrap">
+    <div class="login-box">
+      <div class="login-head">
+        <img src="img/logo.jpg" alt="رواية">
+        <h1>لوحة تحكم رواية</h1>
+        <p>أدخل كلمة السر للدخول</p>
+      </div>
+
+      <div id="login-msg" class="msg hidden"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-pass">كلمة السر</label>
+          <input type="password" id="admin-pass" placeholder="اكتب كلمة السر..." autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn full">دخول لوحة التحكم 🔐</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="app-view" class="hidden">
+    <div class="topbar">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="رواية">
+        <span>لوحة تحكم رواية</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-dark btn-sm" href="./" target="_blank">معاينة الموقع ↗</a>
+        <button class="btn btn-ok" id="download-btn">حفظ وتحميل التحديث 📥</button>
+        <button class="btn btn-dark btn-sm" id="logout-btn">خروج</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="steps-bar">
+        <strong>طريقة النشر بعد التعديل:</strong>
+        1) أضف أو عدّل منتجاتك وعرض الكريسماس هنا ← 2) اضغط <strong>«حفظ وتحميل التحديث 📥»</strong> هينزلك ملف واحد اسمه <code>site-data.json</code> (فيه كل المنتجات والصور الجديدة مضغوطة) ← 3) ارفعه جوه فولدر <strong>data</strong> في
+        <a href="https://github.com/rewaya76-star/Rewaya/upload/main/data" target="_blank" rel="noopener">صفحة الرفع على GitHub ↗</a> واضغط Commit.
+      </div>
+
+      <div id="app-msg" class="msg hidden"></div>
+
+      <!-- Christmas / Promo Section -->
+      <div class="panel xmas-panel">
+        <h2>🎅 إعدادات عرض الكريسماس والعروض الموسمية 🎄</h2>
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" id="promo-enabled">
+            إظهار قسم العرض على الموقع
+          </label>
+          <label class="check">
+            <input type="checkbox" id="promo-xmas">
+            تفعيل ثيم الكريسماس وتساقط الثلج ❄️
+          </label>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="promo-badge">الشارة العلوية</label>
+            <input type="text" id="promo-badge" placeholder="🎅 عرض الكريسماس ورأس السنة 🎄">
+          </div>
+          <div class="field">
+            <label for="promo-title">عنوان العرض</label>
+            <input type="text" id="promo-title" placeholder="هدايا الكريسماس وبابا نويل بشكل مختلف!">
+          </div>
+        </div>
+        <div class="field">
+          <label for="promo-sub">وصف العرض</label>
+          <textarea id="promo-sub" placeholder="تفاصيل العرض..."></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="promo-discount">جملة الخصم المميزة</label>
+            <input type="text" id="promo-discount" placeholder="خصم حتى 25% + تغليف هدايا مجاناً 🎁">
+          </div>
+          <div class="field">
+            <label for="promo-cta">نص زر واتساب العرض</label>
+            <input type="text" id="promo-cta" placeholder="اطلب عرض الكريسماس على واتساب 🎅">
+          </div>
+        </div>
+        <div class="field">
+          <label for="promo-wa-msg">رسالة الواتساب الجاهزة للعرض</label>
+          <input type="text" id="promo-wa-msg" placeholder="مرحباً رواية، عايز أستفسر عن عرض الكريسماس 🎅🎄">
+        </div>
+      </div>
+
+      <!-- Add / Edit Product -->
+      <div class="panel">
+        <h2 id="form-heading">➕ إضافة منتج جديد</h2>
+        <input type="hidden" id="edit-index" value="-1">
+        <div class="row">
+          <div class="field">
+            <label for="p-title">اسم المنتج *</label>
+            <input type="text" id="p-title" placeholder="مثال: مج بابا نويل السحري 🎅">
+          </div>
+          <div class="field">
+            <label for="p-tag">الشارة (اختياري)</label>
+            <input type="text" id="p-tag" placeholder="مثال: عرض الكريسماس 🎄 أو جديد ✨">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-desc">وصف المنتج *</label>
+          <textarea id="p-desc" placeholder="اكتب وصف جذاب للمنتج..."></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p-price">السعر الحالي (اختياري)</label>
+            <input type="text" id="p-price" placeholder="مثال: 150 ج.م أو خصم خاص">
+          </div>
+          <div class="field">
+            <label for="p-old-price">السعر قبل الخصم (اختياري)</label>
+            <input type="text" id="p-old-price" placeholder="مثال: 200 ج.م">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p-file">صورة المنتج (اخترها من موبايلك أو جهازك) *</label>
+            <input type="file" id="p-file" class="file-input" accept="image/*">
+            <input type="text" id="p-image" placeholder="أو مسار صورة مثل img/mug-1.jpg" style="margin-top:8px">
+            <img id="p-preview" class="preview-img hidden" alt="معاينة">
+          </div>
+          <div class="field">
+            <label for="p-file-back">صورة تانية للقلب (اختياري — للمج السحري فقط)</label>
+            <input type="file" id="p-file-back" class="file-input" accept="image/*">
+            <input type="text" id="p-image-back" placeholder="اختياري: img/mug-2.jpg" style="margin-top:8px">
+            <img id="p-preview-back" class="preview-img hidden" alt="معاينة خلفية">
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="p-featured">
+          تمييز المنتج بإطار عرض الكريسماس الأحمر 🎅
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="save-prod-btn">إضافة المنتج للقائمة ➕</button>
+          <button class="btn btn-dark hidden" id="cancel-edit-btn">إلغاء التعديل</button>
+        </div>
+      </div>
+
+      <!-- Current Products List -->
+      <div class="panel">
+        <h2>📦 المنتجات الحالية (<span id="prod-count">0</span>)</h2>
+        <div id="products-list" class="plist"></div>
+      </div>
+
+      <!-- WhatsApp Settings -->
+      <div class="panel">
+        <h2>📱 إعدادات رقم الواتساب</h2>
+        <div class="row">
+          <div class="field">
+            <label for="wa-num">رقم الواتساب بالصيغة الدولية (بدون +)</label>
+            <input type="text" id="wa-num" placeholder="201133509264">
+          </div>
+          <div class="field">
+            <label for="wa-display">الرقم الظاهر في الموقع</label>
+            <input type="text" id="wa-display" placeholder="01133509264">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
